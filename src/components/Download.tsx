@@ -87,7 +87,6 @@ function Notice({
 }
 
 export default function Download() {
-  const [showMacNotice, setShowMacNotice] = useState(false);
   const [showWindowsNotice, setShowWindowsNotice] = useState(false);
   const { theme } = useTheme();
   // light until the effect runs, matching the light OS most visitors have
@@ -117,7 +116,7 @@ export default function Download() {
     </a>
   );
   const macBtn = (
-    <a className="btn-solid min-h-12 w-full px-6 text-base" href={MAC_DMG} target="_blank" rel="noopener noreferrer" onClick={() => setShowMacNotice(true)}>
+    <a className="btn-solid min-h-12 w-full px-6 text-base" href={MAC_DMG} target="_blank" rel="noopener noreferrer">
       Download .dmg (Universal)
     </a>
   );
@@ -158,7 +157,7 @@ export default function Download() {
             ) : (
               <li>
                 <span className="font-semibold text-ink">macOS:</span>{" "}
-                <a className="u-link" href={MAC_DMG} target="_blank" rel="noopener noreferrer" onClick={() => setShowMacNotice(true)}>
+                <a className="u-link" href={MAC_DMG} target="_blank" rel="noopener noreferrer">
                   Download .dmg (Universal)
                 </a>
                 . Needs macOS Catalina 10.15 (October 2019) or newer.
@@ -191,43 +190,6 @@ export default function Download() {
               This is how Windows treats any unsigned app. It doesn't mean the
               app is unsafe, and the warnings will stop once the builds are
               signed.
-            </p>
-          </Notice>
-        )}
-
-        {showMacNotice && (
-          <Notice title="Your download is starting" onClose={() => setShowMacNotice(false)}>
-            <p>
-              The Mac build isn't notarized by Apple yet, so macOS warns that
-              it's from an <b>"unidentified developer"</b>. That doesn't mean
-              the app is unsafe. To open it:
-            </p>
-            <ol className="list-inside list-decimal space-y-1">
-              <li>
-                Open the downloaded <b>.dmg</b> and drag ScreenExtend into your{" "}
-                <b>Applications</b> folder.
-              </li>
-              <li>
-                In Applications, <b>Control-click</b> (or right-click)
-                ScreenExtend and choose <b>Open</b>.
-              </li>
-              <li>
-                Click <b>Open</b> in the second dialog. You only need to do
-                this once.
-              </li>
-            </ol>
-            <p>
-              If it's still blocked, open{" "}
-              <b>System Settings → Privacy &amp; Security</b>, scroll to the
-              note that ScreenExtend was blocked, and click <b>Open Anyway</b>.
-            </p>
-            <p>
-              If macOS says the app is <b>"damaged"</b>, open <b>Terminal</b>,
-              run{" "}
-              <code className="whitespace-nowrap rounded-cell bg-paper px-2 py-1 font-mono text-sm text-ink">
-                xattr -cr /Applications/ScreenExtend.app
-              </code>{" "}
-              and try again.
             </p>
           </Notice>
         )}
