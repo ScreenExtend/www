@@ -12,7 +12,7 @@ const COLS = ["ScreenExtend", "Apple Sidecar", "Spacedesk", "Duet Display", "Des
 
 
 const ROWS: { q: string; v: [Cell, Cell, Cell, Cell, Cell, Cell] }[] = [
-  { q: "Cross-platform support", v: [[true, "Linux coming soon"], [false], [true, "Mac in beta"], [true], [true], [true]] },
+  { q: "Cross-platform support", v: [[true, "Linux coming soon"], [false], [true, "Mac in beta"], [true], [true], [true, "Linux coming soon"]] },
   { q: "Any device with a browser", v: [[true], [false], [true], [false], [true], [true]] },
   { q: "No extra hardware", v: [[true], [true], [true], [true], [false, "Dummy plug required"], [true]] },
   { q: "Offline support", v: [[true], [true], [true], [true], [false], [false]] },
