@@ -1,28 +1,28 @@
 import { Check, X } from "lucide-react";
 
 // Competitor comparison (research: career-agent/reports/ScreenExtend competitor
-// landscape.md, cells re-verified in exhaustive-unslop/rerun/compare-verified.md
-// and compare-verified-2.md). Cells are a check or an X; anything that needs
+// landscape.md, cells re-verified in exhaustive-unslop/rerun/compare-verified.md,
+// compare-verified-2.md and compare-verified-parsec.md). Cells are a check or an X; anything that needs
 // explaining gets a short note under the icon. X means not offered or not
 // documented by the maker. Re-check before changing
 // the date.
 type Cell = [boolean, string?];
 
-const COLS = ["ScreenExtend", "Apple Sidecar", "Spacedesk", "Duet Display", "Deskreen"] as const;
+const COLS = ["ScreenExtend", "Apple Sidecar", "Spacedesk", "Duet Display", "Deskreen", "Parsec"] as const;
 
 
-const ROWS: { q: string; v: [Cell, Cell, Cell, Cell, Cell] }[] = [
-  { q: "Cross-platform support", v: [[true, "Linux coming soon"], [false], [true, "Mac in beta"], [true], [true]] },
-  { q: "Any device with a browser", v: [[true], [false], [true], [false], [true]] },
-  { q: "No extra hardware", v: [[true], [true], [true], [true], [false, "Dummy plug required"]] },
-  { q: "Offline support", v: [[true], [true], [true], [true], [false]] },
-  { q: "Several screens at once", v: [[true], [false], [true], [true], [false]] },
-  { q: "Customizable devices", v: [[true], [false], [true], [true], [false]] },
-  { q: "Remote control", v: [[true], [true], [true], [true], [false]] },
-  { q: "Audio", v: [[true], [false], [true], [false], [false]] },
-  { q: "HDR", v: [[false, "Coming soon"], [false], [false], [false], [false]] },
-  { q: "Free", v: [[true], [true], [true, "Personal use only"], [false], [true, "1 device"]] },
-  { q: "Open source", v: [[true], [false], [false], [false], [true]] },
+const ROWS: { q: string; v: [Cell, Cell, Cell, Cell, Cell, Cell] }[] = [
+  { q: "Cross-platform support", v: [[true, "Linux coming soon"], [false], [true, "Mac in beta"], [true], [true], [true]] },
+  { q: "Any device with a browser", v: [[true], [false], [true], [false], [true], [true]] },
+  { q: "No extra hardware", v: [[true], [true], [true], [true], [false, "Dummy plug required"], [true]] },
+  { q: "Offline support", v: [[true], [true], [true], [true], [false], [false]] },
+  { q: "Several screens at once", v: [[true], [false], [true], [true], [false], [true, "Up to 3"]] },
+  { q: "Customizable devices", v: [[true], [false], [true], [true], [false], [true]] },
+  { q: "Remote control", v: [[true], [true], [true], [true], [false], [true]] },
+  { q: "Audio", v: [[true], [false], [true], [false], [false], [true]] },
+  { q: "HDR", v: [[false, "Coming soon"], [false], [false], [false], [false], [false]] },
+  { q: "Free", v: [[true], [true], [true, "Personal use only"], [false], [true, "1 device"], [false]] },
+  { q: "Open source", v: [[true], [false], [false], [false], [true], [false]] },
 ];
 
 function Mark({ yes, note, ours }: { yes: boolean; note?: string; ours?: boolean }) {
@@ -48,11 +48,11 @@ export default function Compare() {
         </div>
 
         <p className="small-print mt-10 md:hidden" aria-hidden="true">
-          The table scrolls sideways for Spacedesk, Duet Display and Deskreen. &rarr;
+          The table scrolls sideways for Spacedesk, Duet Display, Deskreen and Parsec. &rarr;
         </p>
         <div className="relative mt-3 overflow-x-auto md:mt-12" tabIndex={0} role="region" aria-label="Comparison table (scrolls sideways)">
           {/* ruled like a printed table: heavy top and bottom rules, hairlines between */}
-          <table className="w-full min-w-[44rem] border-collapse border-y-2 border-ink">
+          <table className="w-full min-w-[52rem] border-collapse border-y-2 border-ink">
             <caption className="sr-only">ScreenExtend compared with other second-screen apps</caption>
             <thead>
               <tr className="border-b-[1.5px] border-ink text-[0.9375rem]">
@@ -63,7 +63,7 @@ export default function Compare() {
                   <th
                     key={c}
                     scope="col"
-                    className={`wide w-[15%] px-2 py-3 text-center ${i === 0 ? "border-x-[1.5px] border-ink bg-[var(--se-accent)] font-extrabold text-[#14161a]" : "font-semibold text-muted"}`}
+                    className={`wide w-[13%] px-2 py-3 text-center ${i === 0 ? "border-x-[1.5px] border-ink bg-[var(--se-accent)] font-extrabold text-[#14161a]" : "font-semibold text-muted"}`}
                   >
                     {c}
                   </th>
